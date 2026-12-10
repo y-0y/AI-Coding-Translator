@@ -1,0 +1,402 @@
+/* ============================================================================
+   Apple macOS Tahoe Liquid Glass Design System — Global Design Tokens
+   Shared across Windows & macOS; provides Light/Dark palettes, 5-tier glass
+   materials, typography, radii, elevation, motion and graceful fallbacks.
+   ============================================================================ */
+
+:root {
+  /* Typography */
+  --font-apple-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-apple-mono: "SF Mono", "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Spacing & Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --tahoe-gap: 8px;
+
+  /* Radius Scale */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 15px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 280ms;
+
+  /* Z-Index Layers */
+  --z-toolbar: 10;
+  --z-composer: 12;
+  --z-resize: 14;
+  --z-popover: 45;
+  --z-modal: 50;
+
+  /* Platform safe-area insets (macOS traffic lights override via data-platform="darwin") */
+  --mac-traffic-w: 0px;
+}
+
+/* ---------------- Light Theme Tokens (Porcelain Tahoe Glass) ---------------- */
+:root[data-theme="macos"] {
+  /* Core semantic HSL tokens (compatible with style.css & appearance customizer) */
+  --background: 220 26% 95%;
+  --foreground: 240 4% 12%;
+  --card: 0 0% 100%;
+  --muted: 220 18% 94%;
+  --muted-foreground: 240 3% 34%;
+  --border: 220 14% 87%;
+  --input: 220 12% 82%;
+  --primary: 211 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 16% 93%;
+  --accent: 211 100% 95%;
+  --bubble: 216 45% 96%;
+  --destructive: 354 100% 42%;
+  --success: 137 65% 34%;
+  --warning: 30 100% 34%;
+  --info: 211 100% 48%;
+  --ring: var(--primary);
+  --radius: var(--r-md);
+
+  /* Tahoe Ambient Shell & Solid Reading Canvas */
+  --tahoe-shell-solid: #edf0f6;
+  --tahoe-shell-bg:
+    radial-gradient(880px 520px at 8% 4%, rgba(0, 122, 255, 0.085) 0%, rgba(0, 122, 255, 0) 62%),
+    radial-gradient(760px 520px at 92% 8%, rgba(175, 82, 222, 0.065) 0%, rgba(175, 82, 222, 0) 60%),
+    radial-gradient(820px 540px at 50% 100%, rgba(52, 199, 89, 0.055) 0%, rgba(52, 199, 89, 0) 60%),
+    var(--tahoe-shell-solid);
+  --tahoe-canvas: hsl(var(--card));
+  --tahoe-well: rgba(15, 23, 42, 0.036);
+  --tahoe-well-strong: rgba(15, 23, 42, 0.062);
+
+  /* 5-Tier Liquid Glass Materials */
+  --glass-primary-bg: rgba(255, 255, 255, 0.68);
+  --glass-primary-blur: blur(26px) saturate(185%);
+  --glass-secondary-bg: rgba(255, 255, 255, 0.78);
+  --glass-secondary-blur: blur(24px) saturate(190%);
+  --glass-floating-bg: rgba(255, 255, 255, 0.86);
+  --glass-floating-blur: blur(28px) saturate(195%);
+  --glass-modal-bg: rgba(248, 250, 253, 0.90);
+  --glass-modal-blur: blur(32px) saturate(185%);
+  --glass-subtle-bg: rgba(255, 255, 255, 0.56);
+
+  /* Hairlines, Specular Highlights & Shadows */
+  --tahoe-hairline: rgba(15, 23, 42, 0.085);
+  --tahoe-hairline-strong: rgba(15, 23, 42, 0.14);
+  --tahoe-hover: rgba(15, 23, 42, 0.048);
+  --tahoe-press: rgba(15, 23, 42, 0.09);
+  --tahoe-text-3: #86868b;
+  --tahoe-ring: hsl(var(--primary) / 0.34);
+
+  --tahoe-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+  --tahoe-island-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.52),
+    0 10px 28px -14px rgba(15, 23, 42, 0.12),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08);
+  --tahoe-float-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 34px -14px rgba(15, 23, 42, 0.18),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    0 0 0 0.5px rgba(15, 23, 42, 0.10);
+  --tahoe-modal-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 28px 80px -18px rgba(15, 23, 42, 0.28),
+    0 6px 18px -6px rgba(15, 23, 42, 0.10),
+    0 0 0 0.5px rgba(15, 23, 42, 0.14);
+  --tahoe-ctrl-bg: rgba(255, 255, 255, 0.84);
+  --tahoe-ctrl-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 0 0 0.5px rgba(15, 23, 42, 0.10);
+  --tahoe-field-bg: rgba(255, 255, 255, 0.94);
+  --tahoe-field-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.13), inset 0 1px 1px rgba(15, 23, 42, 0.04);
+  --tahoe-seg-track: rgba(15, 23, 42, 0.065);
+  --tahoe-seg-thumb: #ffffff;
+  --tahoe-switch-off: rgba(15, 23, 42, 0.14);
+  --tahoe-scrim: rgba(15, 23, 42, 0.22);
+  --tahoe-scrollbar: rgba(15, 23, 42, 0.22);
+
+  /* Semantic accents */
+  --tahoe-accent-soft: hsl(var(--primary) / 0.11);
+  --tahoe-accent-border: hsl(var(--primary) / 0.24);
+  --tahoe-accent-text: hsl(var(--primary));
+  --tahoe-primary-grad: linear-gradient(180deg, color-mix(in srgb, hsl(var(--primary)) 86%, white) 0%, hsl(var(--primary)) 100%);
+  --tahoe-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 12px -2px hsl(var(--primary) / 0.34);
+
+  --tahoe-bubble-bg: linear-gradient(180deg, hsl(var(--bubble)) 0%, color-mix(in srgb, hsl(var(--bubble)) 88%, hsl(var(--primary)) 4%) 100%);
+  --tahoe-bubble-border: hsl(var(--primary) / 0.16);
+
+  --tahoe-amber-bg: linear-gradient(180deg, rgba(255, 249, 235, 0.96), rgba(255, 243, 217, 0.88));
+  --tahoe-amber-border: rgba(255, 149, 0, 0.34);
+  --tahoe-green-soft: rgba(40, 205, 65, 0.14);
+
+  --tahoe-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5 4.5 2l3 3M1.5 9l3 3 3-3'/%3E%3C/svg%3E");
+
+  /* Window Chrome Overlay (opaque HEX computed by title-bar.ts) */
+  --titlebar-bg: var(--tahoe-shell-solid);
+  --titlebar-fg: hsl(var(--foreground));
+
+  --shadow: var(--tahoe-ctrl-shadow);
+  --shadow-lg: var(--tahoe-float-shadow);
+
+  font-family: var(--font-apple-sans);
+  font-size: 13px;
+}
+
+/* ---------------- Dark Theme Tokens (Obsidian Tahoe Glass) ---------------- */
+:root[data-theme="macos"][data-scheme="dark"] {
+  --background: 222 18% 8%;
+  --foreground: 240 12% 96%;
+  --card: 225 14% 10%;
+  --muted: 225 12% 15%;
+  --muted-foreground: 240 6% 67%;
+  --border: 225 10% 22%;
+  --input: 225 10% 28%;
+  --primary: 211 100% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 225 10% 18%;
+  --accent: 211 60% 20%;
+  --bubble: 214 38% 17%;
+  --destructive: 3 100% 62%;
+  --success: 135 65% 52%;
+  --warning: 37 100% 56%;
+  --info: 211 100% 64%;
+
+  --tahoe-shell-solid: #111318;
+  --tahoe-shell-bg:
+    radial-gradient(880px 520px at 8% 4%, rgba(10, 132, 255, 0.14) 0%, rgba(10, 132, 255, 0) 60%),
+    radial-gradient(760px 520px at 92% 8%, rgba(139, 92, 246, 0.11) 0%, rgba(139, 92, 246, 0) 58%),
+    radial-gradient(820px 540px at 50% 100%, rgba(14, 165, 233, 0.08) 0%, rgba(14, 165, 233, 0) 60%),
+    var(--tahoe-shell-solid);
+  --tahoe-canvas: hsl(var(--card));
+  --tahoe-well: rgba(255, 255, 255, 0.045);
+  --tahoe-well-strong: rgba(255, 255, 255, 0.085);
+
+  --glass-primary-bg: rgba(34, 36, 45, 0.62);
+  --glass-secondary-bg: rgba(30, 32, 41, 0.78);
+  --glass-floating-bg: rgba(29, 31, 40, 0.86);
+  --glass-modal-bg: rgba(28, 30, 39, 0.90);
+  --glass-subtle-bg: rgba(255, 255, 255, 0.055);
+
+  --tahoe-hairline: rgba(255, 255, 255, 0.085);
+  --tahoe-hairline-strong: rgba(255, 255, 255, 0.15);
+  --tahoe-hover: rgba(255, 255, 255, 0.072);
+  --tahoe-press: rgba(255, 255, 255, 0.13);
+  --tahoe-text-3: #767680;
+  --tahoe-ring: hsl(var(--primary) / 0.55);
+
+  --tahoe-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --tahoe-island-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.065),
+    0 14px 36px -14px rgba(0, 0, 0, 0.62);
+  --tahoe-float-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 44px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  --tahoe-modal-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 32px 84px -16px rgba(0, 0, 0, 0.78),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --tahoe-ctrl-bg: rgba(255, 255, 255, 0.095);
+  --tahoe-ctrl-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --tahoe-field-bg: rgba(255, 255, 255, 0.055);
+  --tahoe-field-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+  --tahoe-seg-track: rgba(255, 255, 255, 0.08);
+  --tahoe-seg-thumb: rgba(255, 255, 255, 0.17);
+  --tahoe-switch-off: rgba(255, 255, 255, 0.18);
+  --tahoe-scrim: rgba(0, 0, 0, 0.46);
+  --tahoe-scrollbar: rgba(255, 255, 255, 0.24);
+
+  --tahoe-accent-soft: hsl(var(--primary) / 0.18);
+  --tahoe-accent-border: hsl(var(--primary) / 0.34);
+  --tahoe-accent-text: color-mix(in srgb, hsl(var(--primary)) 74%, white);
+  --tahoe-primary-grad: linear-gradient(180deg, color-mix(in srgb, hsl(var(--primary)) 88%, white) 0%, hsl(var(--primary)) 100%);
+  --tahoe-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px -2px hsl(var(--primary) / 0.44);
+
+  --tahoe-bubble-bg: linear-gradient(180deg, hsl(var(--primary) / 0.16) 0%, hsl(var(--primary) / 0.10) 100%);
+  --tahoe-bubble-border: hsl(var(--primary) / 0.28);
+
+  --tahoe-amber-bg: linear-gradient(180deg, rgba(255, 159, 10, 0.15), rgba(255, 159, 10, 0.08));
+  --tahoe-amber-border: rgba(255, 159, 10, 0.34);
+  --tahoe-green-soft: rgba(48, 209, 88, 0.16);
+
+  --tahoe-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14' fill='none' stroke='%23b4b4b9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5 4.5 2l3 3M1.5 9l3 3 3-3'/%3E%3C/svg%3E");
+
+  --titlebar-bg: var(--tahoe-shell-solid);
+  --titlebar-fg: hsl(var(--foreground));
+}
+
+/* ---------------- Surface Polarity Overrides (Custom Bg across Light/Dark) ---------------- */
+:root[data-theme="macos"][data-surface="light"] {
+  --destructive: 354 100% 42%;
+  --success: 137 65% 34%;
+  --warning: 30 100% 34%;
+  --info: 211 100% 48%;
+
+  --tahoe-well: rgba(15, 23, 42, 0.042);
+  --tahoe-well-strong: rgba(15, 23, 42, 0.075);
+  --tahoe-hairline: rgba(15, 23, 42, 0.095);
+  --tahoe-hairline-strong: rgba(15, 23, 42, 0.16);
+  --tahoe-hover: rgba(15, 23, 42, 0.052);
+  --tahoe-press: rgba(15, 23, 42, 0.095);
+  --tahoe-text-3: #6e6e73;
+  --tahoe-ring: hsl(var(--primary) / 0.34);
+
+  --tahoe-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+  --tahoe-island-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.52),
+    0 10px 28px -14px rgba(15, 23, 42, 0.14),
+    0 0 0 0.5px rgba(15, 23, 42, 0.09);
+  --tahoe-float-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 34px -14px rgba(15, 23, 42, 0.18),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    0 0 0 0.5px rgba(15, 23, 42, 0.11);
+  --tahoe-modal-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 28px 80px -18px rgba(15, 23, 42, 0.28),
+    0 6px 18px -6px rgba(15, 23, 42, 0.10),
+    0 0 0 0.5px rgba(15, 23, 42, 0.14);
+  --tahoe-ctrl-bg: rgba(255, 255, 255, 0.88);
+  --tahoe-ctrl-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 0 0 0.5px rgba(15, 23, 42, 0.12);
+  --tahoe-field-bg: rgba(255, 255, 255, 0.95);
+  --tahoe-field-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(15, 23, 42, 0.04);
+  --tahoe-seg-track: rgba(15, 23, 42, 0.07);
+  --tahoe-seg-thumb: #ffffff;
+  --tahoe-switch-off: rgba(15, 23, 42, 0.15);
+  --tahoe-scrim: rgba(15, 23, 42, 0.22);
+  --tahoe-scrollbar: rgba(15, 23, 42, 0.24);
+
+  --tahoe-accent-soft: hsl(var(--primary) / 0.11);
+  --tahoe-accent-border: hsl(var(--primary) / 0.24);
+  --tahoe-accent-text: hsl(var(--primary));
+  --tahoe-primary-grad: linear-gradient(180deg, color-mix(in srgb, hsl(var(--primary)) 86%, white) 0%, hsl(var(--primary)) 100%);
+  --tahoe-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 12px -2px hsl(var(--primary) / 0.34);
+
+  --tahoe-bubble-bg: linear-gradient(180deg, color-mix(in srgb, hsl(var(--primary)) 8%, white) 0%, color-mix(in srgb, hsl(var(--primary)) 12%, white) 100%);
+  --tahoe-bubble-border: hsl(var(--primary) / 0.18);
+
+  --tahoe-amber-bg: linear-gradient(180deg, rgba(255, 249, 235, 0.96), rgba(255, 243, 217, 0.88));
+  --tahoe-amber-border: rgba(255, 149, 0, 0.34);
+  --tahoe-green-soft: rgba(40, 205, 65, 0.14);
+
+  --tahoe-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5 4.5 2l3 3M1.5 9l3 3 3-3'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="macos"][data-surface="dark"] {
+  --destructive: 3 100% 62%;
+  --success: 135 65% 52%;
+  --warning: 37 100% 56%;
+  --info: 211 100% 64%;
+
+  --tahoe-well: rgba(255, 255, 255, 0.055);
+  --tahoe-well-strong: rgba(255, 255, 255, 0.105);
+  --tahoe-hairline: rgba(255, 255, 255, 0.105);
+  --tahoe-hairline-strong: rgba(255, 255, 255, 0.175);
+  --tahoe-hover: rgba(255, 255, 255, 0.075);
+  --tahoe-press: rgba(255, 255, 255, 0.14);
+  --tahoe-text-3: #8c8c96;
+  --tahoe-ring: hsl(var(--primary) / 0.55);
+
+  --tahoe-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --tahoe-island-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 14px 36px -14px rgba(0, 0, 0, 0.62);
+  --tahoe-float-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 20px 44px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  --tahoe-modal-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 32px 84px -16px rgba(0, 0, 0, 0.78),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --tahoe-ctrl-bg: rgba(255, 255, 255, 0.105);
+  --tahoe-ctrl-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(0, 0, 0, 0.42),
+    0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  --tahoe-field-bg: rgba(255, 255, 255, 0.065);
+  --tahoe-field-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --tahoe-seg-track: rgba(255, 255, 255, 0.085);
+  --tahoe-seg-thumb: rgba(255, 255, 255, 0.18);
+  --tahoe-switch-off: rgba(255, 255, 255, 0.20);
+  --tahoe-scrim: rgba(0, 0, 0, 0.48);
+  --tahoe-scrollbar: rgba(255, 255, 255, 0.26);
+
+  --tahoe-accent-soft: hsl(var(--primary) / 0.20);
+  --tahoe-accent-border: hsl(var(--primary) / 0.36);
+  --tahoe-accent-text: color-mix(in srgb, hsl(var(--primary)) 74%, white);
+  --tahoe-primary-grad: linear-gradient(180deg, color-mix(in srgb, hsl(var(--primary)) 88%, white) 0%, hsl(var(--primary)) 100%);
+  --tahoe-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px -2px hsl(var(--primary) / 0.44);
+
+  --tahoe-bubble-bg: linear-gradient(180deg, hsl(var(--primary) / 0.18) 0%, hsl(var(--primary) / 0.11) 100%);
+  --tahoe-bubble-border: hsl(var(--primary) / 0.30);
+
+  --tahoe-amber-bg: linear-gradient(180deg, rgba(255, 159, 10, 0.15), rgba(255, 159, 10, 0.08));
+  --tahoe-amber-border: rgba(255, 159, 10, 0.34);
+  --tahoe-green-soft: rgba(48, 209, 88, 0.16);
+
+  --tahoe-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14' fill='none' stroke='%23b4b4b9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5 4.5 2l3 3M1.5 9l3 3 3-3'/%3E%3C/svg%3E");
+}
+
+/* Custom background: unify outer shell, canvas, glass panels & titlebar around user's chosen background */
+:root[data-theme="macos"][data-custom-bg="1"][data-surface="light"] {
+  --tahoe-shell-solid: hsl(var(--background));
+  --tahoe-shell-bg: color-mix(in srgb, hsl(var(--background)) 96%, #cbd5e1);
+  --tahoe-canvas: hsl(var(--background));
+  --glass-primary-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 95%, #cbd5e1) 76%, transparent);
+  --glass-secondary-bg: color-mix(in srgb, hsl(var(--background)) 84%, transparent);
+  --glass-floating-bg: color-mix(in srgb, hsl(var(--background)) 92%, transparent);
+  --glass-modal-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 97%, #e2e8f0) 94%, transparent);
+  --glass-subtle-bg: color-mix(in srgb, hsl(var(--background)) 68%, transparent);
+}
+
+:root[data-theme="macos"][data-custom-bg="1"][data-surface="dark"] {
+  --tahoe-shell-solid: hsl(var(--background));
+  --tahoe-shell-bg: hsl(var(--background));
+  --tahoe-canvas: color-mix(in srgb, hsl(var(--background)) 95%, white);
+  --glass-primary-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 90%, white) 74%, transparent);
+  --glass-secondary-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 91%, white) 82%, transparent);
+  --glass-floating-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 88%, white) 90%, transparent);
+  --glass-modal-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 90%, white) 94%, transparent);
+  --glass-subtle-bg: color-mix(in srgb, color-mix(in srgb, hsl(var(--background)) 92%, white) 52%, transparent);
+}
+
+/* Fallback when backdrop-filter is unavailable or disabled */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="macos"] {
+    --glass-primary-bg: #f6f8fc;
+    --glass-secondary-bg: #fafbfd;
+    --glass-floating-bg: #ffffff;
+    --glass-modal-bg: #f9fafd;
+  }
+  :root[data-theme="macos"][data-surface="dark"] {
+    --glass-primary-bg: #1e2028;
+    --glass-secondary-bg: #22242d;
+    --glass-floating-bg: #252731;
+    --glass-modal-bg: #22242e;
+  }
+  :root[data-theme="macos"][data-custom-bg="1"] {
+    --glass-primary-bg: hsl(var(--background));
+    --glass-secondary-bg: hsl(var(--background));
+    --glass-floating-bg: var(--tahoe-canvas);
+    --glass-modal-bg: var(--tahoe-canvas);
+  }
+}

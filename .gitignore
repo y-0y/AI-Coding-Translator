@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+spikes/s0/*.jsonl
+spikes/s0/workdir/
+spikes/s0/codex-schema/
+*.tsbuildinfo
+spikes/s1-codex/node_modules/
+spikes/s1-codex/*.jsonl
+spikes/s1-codex/*.txt
+spikes/s1-codex/*.log
+dist/

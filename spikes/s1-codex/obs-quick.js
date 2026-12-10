@@ -1,0 +1,11 @@
+const { startObserver } = require('./observer')
+const o = startObserver((m) => console.log('MSG', JSON.stringify(m).slice(0, 300)))
+const timer = setTimeout(() => { console.log('TIMEOUT'); o.close(); process.exit(1) }, 15000)
+;(async () => {
+  const init = await o.request('initialize', { clientInfo: { name: 'act-spike', title: null, version: '0.0.1' }, capabilities: { experimentalApi: false, requestAttestation: false } })
+  console.log('INIT', JSON.stringify(init).slice(0, 400))
+  await o.notify('initialized', {})
+  const l = await o.request('thread/loaded/list', {})
+  console.log('LOADED', JSON.stringify(l).slice(0, 400))
+  clearTimeout(timer); o.close(); process.exit(0)
+})()

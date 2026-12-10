@@ -1,0 +1,5 @@
+Provider artwork sourced from Codeg, at commit faa9212c22d8a1911d3d002dcc6e3a0c292b0d31:
+https://github.com/spacering-net/codeg/tree/faa9212c22d8a1911d3d002dcc6e3a0c292b0d31/docs/images/agents
+
+Copied as published: claude-code.svg, codex.svg, google-antigravity.svg and pi.svg.
+Codeg's license is included in LICENSE-Codeg.txt. The marks identify the respective providers.

@@ -1,0 +1,34 @@
+# Windows installer: per-user (no admin), desktop + Start menu shortcuts.
+# Build: npm run dist   ->   dist/AI-Coding-Translator-Setup-<version>.exe
+appId: com.ai-coding-translator.app
+productName: AI Coding Translator
+copyright: AI Coding Translator
+directories:
+  output: dist
+  buildResources: resources
+# Only what the app needs at runtime. Tests, spikes, docs, parked code and dev tools stay out.
+files:
+  - out/**
+  - resources/**
+  - package.json
+  - '!**/*.map'
+# The window icon is read from disk at runtime.
+asarUnpack:
+  - resources/**
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: resources/icon.ico
+  artifactName: AI-Coding-Translator-Setup-${version}.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: AI Coding Translator
+  uninstallDisplayName: AI Coding Translator
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  deleteAppDataOnUninstall: false

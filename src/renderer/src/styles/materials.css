@@ -1,0 +1,58 @@
+/* ============================================================================
+   Apple macOS Tahoe Liquid Glass — Layered Materials & Cross-Platform Chrome
+   ============================================================================ */
+
+/* Platform-specific title bar safe areas:
+   - macOS (darwin): native traffic lights sit on the top-left (~74px).
+   - Windows (win32): native WCO buttons sit on the top-right (var(--caption-w)). */
+:root[data-platform="darwin"] {
+  --mac-traffic-w: 74px;
+  --caption-w: 0px;
+}
+
+:root[data-platform="darwin"] .sidebar .side-top {
+  padding-left: var(--mac-traffic-w);
+}
+
+:root[data-platform="darwin"] .app.sidebar-closed .main-head {
+  padding-left: calc(var(--mac-traffic-w) + 8px);
+}
+
+:root[data-platform="darwin"] .app .main-head,
+:root[data-platform="darwin"] .app.preview-open .file-preview-head {
+  padding-right: 14px;
+}
+
+/* Reusable 5-tier material utility classes for any component or future module */
+:where(:root[data-theme="macos"]) .glass-primary {
+  background: var(--glass-primary-bg);
+  backdrop-filter: var(--glass-primary-blur);
+  -webkit-backdrop-filter: var(--glass-primary-blur);
+  box-shadow: var(--tahoe-island-shadow);
+}
+
+:where(:root[data-theme="macos"]) .glass-secondary {
+  background: var(--glass-secondary-bg);
+  backdrop-filter: var(--glass-secondary-blur);
+  -webkit-backdrop-filter: var(--glass-secondary-blur);
+  box-shadow: var(--tahoe-float-shadow);
+}
+
+:where(:root[data-theme="macos"]) .glass-floating {
+  background: var(--glass-floating-bg);
+  backdrop-filter: var(--glass-floating-blur);
+  -webkit-backdrop-filter: var(--glass-floating-blur);
+  box-shadow: var(--tahoe-float-shadow);
+}
+
+:where(:root[data-theme="macos"]) .glass-modal {
+  background: var(--glass-modal-bg);
+  backdrop-filter: var(--glass-modal-blur);
+  -webkit-backdrop-filter: var(--glass-modal-blur);
+  box-shadow: var(--tahoe-modal-shadow);
+}
+
+:where(:root[data-theme="macos"]) .glass-subtle {
+  background: var(--glass-subtle-bg);
+  box-shadow: inset 0 0 0 1px var(--tahoe-hairline);
+}

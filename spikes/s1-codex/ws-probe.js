@@ -1,0 +1,6 @@
+const { spawn, execFileSync } = require('child_process')
+const child = spawn('cmd.exe', ['/d', '/c', 'codex', 'app-server', 'proxy'], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true })
+child.stdout.on('data', (d) => console.log('STDOUT', JSON.stringify(String(d).slice(0, 500))))
+child.stderr.on('data', (d) => console.log('STDERR', JSON.stringify(String(d).slice(0, 500))))
+child.stdin.write('GET / HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n')
+setTimeout(() => { try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F']) } catch {} ; process.exit(0) }, 6000)
